@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Disaster Relief Resource Planner</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial}
+body{background:#f3f4f8;color:#29243b}
+header{background:#29213f;color:white;padding:25px;text-align:center}
+header p{color:#d6cce5;margin-top:8px}
+nav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;background:white;padding:15px}
+button{border:0;padding:11px 17px;border-radius:7px;background:#51416d;color:white;cursor:pointer}
+button:hover{background:#8066a6}
+main{max-width:1000px;margin:25px auto;padding:15px}
+.page{display:none;background:white;padding:22px;border-radius:12px;margin-bottom:20px}
+.page.active{display:block}
+h2{color:#49355f;margin-bottom:18px}
+h3{margin:15px 0 10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px;margin:20px 0}
+.card{background:#eee9f5;padding:20px;border-radius:10px}
+.card span{font-size:28px}
+label{display:block;margin-top:13px;font-weight:bold;font-size:14px}
+input,select{width:100%;padding:11px;margin-top:6px;border:1px solid #ccc;border-radius:6px}
+.action{margin-top:18px;width:100%}
+.result{background:#f0edf6;padding:16px;margin-top:18px;border-radius:9px;line-height:1.8}
+small{color:#777}
+</style>
+</head>
+<body>
+
+<header>
+<h1>DISASTER RELIEF RESOURCE PLANNER</h1>
+<p>Intelligent Disaster Assessment & Resource Allocation</p>
+</header>
+
+<nav>
+<button onclick="show('home')">Dashboard</button>
+<button onclick="show('flood')">Flood</button>
+<button onclick="show('drought')">Drought</button>
+<button onclick="show('earthquake')">Earthquake</button>
+</nav>
+
+<main>
+
+<section id="home" class="page active">
+<h2>Disaster Management Dashboard</h2>
+<p>Welcome! Select a disaster module to assess affected areas and plan relief resources.</p>
+<div class="cards">
+<div class="card"><span>🌊</span><h3>Flood Management</h3><p>Flood severity and relief planning</p><button onclick="show('flood')">Open Module</button></div>
+<div class="card"><span>🌾</span><h3>Drought Management</h3><p>Water scarcity and crop impact</p><button onclick="show('drought')">Open Module</button></div>
+<div class="card"><span>🏚️</span><h3>Earthquake Management</h3><p>Damage assessment and relief</p><button onclick="show('earthquake')">Open Module</button></div>
+</div>
+<small>Prototype dashboard. Results are demonstrations and are not connected to the C backend yet.</small>
+</section>
+
+<section id="flood" class="page">
+<h2>🌊 Flood Management</h2>
+<label>Area name</label><input id="fa" placeholder="Enter area name">
+<label>Total population</label><input id="fp" type="number" min="1">
+<label>Vulnerable population</label><input id="fv" type="number" min="0">
+<label>Water level (cm)</label><input id="fw" type="number" min="0">
+<label>Rate of rise (cm/hr)</label><input id="fr" type="number" min="0">
+<label>Rainfall intensity (mm/hr)</label><input id="fi" type="number" min="0">
+<label>Relief duration (days)</label><input id="fd" type="number" min="1" value="5">
+<button class="action" onclick="floodCalc()">Assess Flood</button>
+<div id="fout" class="result">Your flood assessment will appear here.</div>
+</section>
+
+<section id="drought" class="page">
+<h2>🌾 Drought Management</h2>
+<label>Area name</label><input id="da" placeholder="Enter area name">
+<label>Severity (1–5)</label><input id="ds" type="number" min="1" max="5">
+<label>Affected population</label><input id="dp" type="number" min="1">
+<label>Water availability (%)</label><input id="dw" type="number" min="0" max="100">
+<label>Crop impact (%)</label><input id="dc" type="number" min="0" max="100">
+<h3>Resource requirements</h3>
+<label>Water required (litres)</label><input id="dwr" type="number" min="0">
+<label>Food packets required</label><input id="dfo" type="number" min="0">
+<label>Medical kits required</label><input id="dm" type="number" min="0">
+<button class="action" onclick="droughtCalc()">Assess Drought</button>
+<div id="dout" class="result">Your drought assessment will appear here.</div>
+</section>
+
+<section id="earthquake" class="page">
+<h2>🏚️ Earthquake Management</h2>
+<label>Village name</label><input id="ea" placeholder="Enter village name">
+<label>Population</label><input id="ep" type="number" min="1">
+<label>Severity (1–3)</label><select id="es"><option value="1">Low</option><option value="2">Medium</option><option value="3">Critical</option></select>
+<label>Damage (1–3)</label><select id="ed"><option value="1">Minor</option><option value="2">Moderate</option><option value="3">Severe</option></select>
+<label>Number of injured people</label><input id="ei" type="number" min="0">
+<label>Accessibility (1–3)</label><select id="ec"><option value="1">Easy</option><option value="2">Moderate</option><option value="3">Difficult</option></select>
+<h3>Resource requirements</h3>
+<label>Food packets</label><input id="efood" type="number" min="0">
+<label>Water bottles</label><input id="ewater" type="number" min="0">
+<label>Medical kits</label><input id="emed" type="number" min="0">
+<button class="action" onclick="earthCalc()">Assess Earthquake</button>
+<div id="eout" class="result">Your earthquake assessment will appear here.</div>
+</section>
+
+</main>
+
+<script>
+function show(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+
+function val(id){return Number(document.getElementById(id).value)}
+function nameVal(id){return document.getElementById(id).value.trim()}
+
+function floodCalc(){
+let a=nameVal('fa'),p=val('fp'),v=val('fv'),w=val('fw'),r=val('fr'),rain=val('fi'),d=val('fd');
+if(!a||p<1||v<0||v>p||w<0||r<0||rain<0||d<1){alert('Please enter valid details');return}
+let wp=w<=15?0:w<=30?1:w<=60?2:3;
+let rp=r<=2?0:r<=5?1:r<=10?2:3;
+let pp=rain<=2?0:rain<=7.5?1:rain<=15?2:3;
+let score=Math.floor((40*wp+35*rp+25*pp)/3);
+let sev=score<25?'Low':score<50?'Moderate':score<75?'High':'Critical';
+let bonus=score<25?0:score<50?5:score<75?10:15;
+let pct=Math.min(95,10+Math.floor(score*65/100)+bonus);
+let affected=Math.ceil(p*pct/100);
+let medical=Math.ceil(affected/50)+Math.ceil(v/20)+(sev==='Low'?0:sev==='Moderate'?5:sev==='High'?10:15);
+let boats=Math.ceil(affected/10),shelter=Math.ceil(affected/20);
+document.getElementById('fout').innerHTML=
+'<b>'+a+'</b><br>Severity: '+sev+' ('+score+'/100)<br>Estimated affected population: '+affected+
+'<br>Food: '+affected*d+' packets<br>Water: '+affected*d*3+' litres<br>Medical kits: '+medical+
+'<br>Boats: '+boats+'<br>Shelter units: '+shelter;
+}
+
+function droughtCalc(){
+let a=nameVal('da'),s=val('ds'),p=val('dp'),w=val('dw'),c=val('dc');
+let wr=val('dwr'),f=val('dfo'),m=val('dm');
+if(!a||s<1||s>5||p<1||w<0||w>100||c<0||c>100||wr<0||f<0||m<0){alert('Please enter valid details');return}
+let priority=s/5*15+(100-w)/100*10+20+c/100*15+20;
+document.getElementById('dout').innerHTML='<b>'+a+'</b><br>Priority estimate: '+priority.toFixed(2)+'/100<br>Water requirement: '+wr+' litres<br>Food requirement: '+f+' packets<br>Medical requirement: '+m+' kits<br><small>Priority shown is a simplified single-area demonstration.</small>';
+}
+
+function earthCalc(){
+let a=nameVal('ea'),p=val('ep'),s=val('es'),d=val('ed'),i=val('ei'),c=val('ec');
+let f=val('efood'),w=val('ewater'),m=val('emed');
+if(!a||p<1||i<0||f<0||w<0||m<0){alert('Please enter valid details');return}
+let score=s*25/3+d*20/3+(i/p)*25+c*10/3+20;
+score=Math.min(100,score);
+document.getElementById('eout').innerHTML='<b>'+a+'</b><br>Priority estimate: '+score.toFixed(2)+'/100<br>Food required: '+f+' packets<br>Water required: '+w+' bottles<br>Medical kits required: '+m+'<br><small>Priority shown is a simplified single-village demonstration.</small>';
+}
+</script>
+</body>
+</html>
