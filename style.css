@@ -1,0 +1,90 @@
+
+* {
+    margin: 0;
+        padding: 0;
+            box-sizing: border-box;
+                font-family: Arial, sans-serif;
+                }
+
+                body {
+                    background: #f3f4f8;
+                        color: #25243a;
+                        }
+
+                        header {
+                            background: #29213f;
+                                color: white;
+                                    padding: 28px 20px;
+                                        text-align: center;
+                                        }
+
+                                        header h1 {
+                                            font-size: 26px;
+                                                margin-bottom: 8px;
+                                                }
+
+                                                header p {
+                                                    color: #d8d1e8;
+                                                    }
+
+                                                    nav {
+                                                        display: flex;
+                                                            justify-content: center;
+                                                                flex-wrap: wrap;
+                                                                    gap: 12px;
+                                                                        padding: 16px;
+                                                                            background: white;
+                                                                                box-shadow: 0 2px 8px #00000012;
+                                                                                }
+
+                                                                                nav button {
+                                                                                    border: none;
+                                                                                        background: #e9e4f1;
+                                                                                            color: #29213f;
+                                                                                                padding: 11px 20px;
+                                                                                                    border-radius: 7px;
+                                                                                                        font-size: 14px;
+                                                                                                            cursor: pointer;
+                                                                                                            }
+
+                                                                                                            nav button:hover {
+                                                                                                                background: #d5c9e8;
+                                                                                                                }
+
+                                                                                                                main {
+                                                                                                                    max-width: 1000px;
+                                                                                                                        margin: 25px auto;
+                                                                                                                            padding: 15px;
+                                                                                                                            }
+
+                                                                                                                            .page {
+                                                                                                                                display: none;
+                                                                                                                                    background: white;
+                                                                                                                                        padding: 25px;
+                                                                                                                                            border-radius: 12px;
+                                                                                                                                                box-shadow: 0 3px 12px #0000000c;
+                                                                                                                                                }
+
+                                                                                                                                                .page h2 {
+                                                                                                                                                    margin-bottom: 15px;
+                                                                                                                                                        color: #33264d;
+                                                                                                                                                        }
+
+                                                                                                                                                        .page p {
+                                                                                                                                                            line-height: 1.6;
+                                                                                                                                                            }
+
+                                                                                                                                                            #home {
+                                                                                                                                                                display: block;
+                                                                                                                                                                }
+
+                                                                                                                                                                @media (max-width: 600px) {
+                                                                                                                                                                    header h1 {
+                                                                                                                                                                            font-size: 21px;
+                                                                                                                                                                                }
+
+                                                                                                                                                                                    nav button {
+                                                                                                                                                                                            padding: 10px 13px;
+                                                                                                                                                                                                }
+                                                                                                                                                                                                }
+                                                                                                                                                                                                
